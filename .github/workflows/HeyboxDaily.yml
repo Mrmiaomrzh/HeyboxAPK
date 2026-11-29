@@ -901,7 +901,9 @@ jobs:
                 <<<"$badging"
             )
 
-            local asset="${channel^}-${vname}(${vcode})-${DATE}.apk"
+            # GitHub 上传后会把文件名里的括号等字符改写成点号，
+            # 若按本地文件名拼下载链接就会 404；这里只用不会被改写的安全字符。
+            local asset="${channel^}-${vname}-${vcode}-${DATE}.apk"
 
             cp "$apk" "$asset"
 
@@ -1168,6 +1170,51 @@ jobs:
 
             echo "已发布：${TAG}"
 
+            # 以 GitHub 上的真实资产为准：上传时文件名可能被改写，
+            # 直接拼接 https://github.com/<repo>/releases/download/<tag>/<本地文件名> 会 404。
+            ASSET_REMOTE="$(
+              gh release view "${TAG}" \
+                --json assets \
+                --jq '.assets[0].name // empty'
+            )"
+
+            ASSET_URL="$(
+              gh release view "${TAG}" \
+                --json assets \
+                --jq '.assets[0].url // empty'
+            )"
+
+            if [ -z "${ASSET_URL}" ]; then
+
+              ASSET_REMOTE="${ASSET}"
+
+              ASSET_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ASSET}"
+
+              echo "::warning::未能读取发布资产地址，回退为拼接 URL：${ASSET_URL}"
+
+            else
+
+              echo "Remote asset: ${ASSET_REMOTE}"
+              echo "Download URL: ${ASSET_URL}"
+
+            fi
+
+            URL_CODE="$(
+              curl -sIL -o /dev/null \
+                -w '%{http_code}' \
+                --max-time 30 \
+                "${ASSET_URL}" || true
+            )"
+
+            if [ "${URL_CODE}" != "200" ]; then
+
+              echo "::warning::APK 下载链接校验失败：HTTP ${URL_CODE} — ${ASSET_URL}"
+
+            fi
+
+            echo "PUBLISHED_ASSET_REMOTE=${ASSET_REMOTE}" >> "$GITHUB_ENV"
+            echo "PUBLISHED_ASSET_URL=${ASSET_URL}" >> "$GITHUB_ENV"
+
             echo "PUBLISHED_TAG=${TAG}" >> "$GITHUB_ENV"
             echo "PUBLISHED_CHANNEL=${channel}" >> "$GITHUB_ENV"
             echo "PUBLISHED_ASSET=${ASSET}" >> "$GITHUB_ENV"
@@ -1256,7 +1303,9 @@ jobs:
           label = "🧪 <b>Beta</b>" if ch == "beta" else "📦 <b>Release</b>"
           repo = os.environ["GITHUB_REPOSITORY"]
           tag = os.environ["PUBLISHED_TAG"]
-          apk_url = f"https://github.com/{repo}/releases/download/{tag}/{asset}"
+          apk_url = os.environ.get("PUBLISHED_ASSET_URL") or (
+              f"https://github.com/{repo}/releases/download/{tag}/{asset}"
+          )
           rel_url = f"https://github.com/{repo}/releases/tag/{tag}"
 
           caption = (
@@ -1303,7 +1352,8 @@ jobs:
           fi
 
           RELEASE_URL=$(gh release view "$PUBLISHED_TAG" --json url -q .url)
-          APK_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${PUBLISHED_TAG}/${PUBLISHED_ASSET}"
+          # 优先使用发布时记录的 GitHub 真实资产 URL，避免文件名被改写导致 404
+          APK_URL="${PUBLISHED_ASSET_URL:-https://github.com/${GITHUB_REPOSITORY}/releases/download/${PUBLISHED_TAG}/${PUBLISHED_ASSET}}"
 
           if [ "${PUBLISHED_CHANNEL}" = "beta" ]; then
             CHANNEL_TAG="🧪 <b>Beta</b>"
