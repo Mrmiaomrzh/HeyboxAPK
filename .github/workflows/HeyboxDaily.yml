@@ -26,6 +26,7 @@ jobs:
 
     outputs:
       has_update: ${{ steps.decide.outputs.has_update == 'true' || steps.cdn.outputs.etag_changed == 'true' }}
+      etag_state: ${{ steps.cdn.outputs.etag_state }}
       version_code: ${{ steps.check.outputs.version_code }}
       version_name: ${{ steps.check.outputs.version_name }}
       change_log: ${{ steps.check.outputs.change_log }}
@@ -142,18 +143,22 @@ jobs:
           done
 
           echo "etag_changed=${CHANGED}" >> "$GITHUB_OUTPUT"
+
           if [ "$CHANGED" = "true" ]; then
+
             mkdir -p state
             cp channels.json state/cdn-etag.json
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add state/cdn-etag.json
-            if ! git diff --cached --quiet; then
-              git commit -m "chore: update cdn etag state"
-              git pull --rebase origin main
-              git push origin HEAD
-              echo "Etag 状态已提交"
-            fi
+
+            # 这里不单独提交：状态文件会随 README 分析在 track 作业里合并成同一个提交，
+            # 避免每天产生 chore + docs 两条提交。
+            {
+              echo "etag_state<<ETAG_STATE_EOF"
+              cat channels.json
+              echo "ETAG_STATE_EOF"
+            } >> "$GITHUB_OUTPUT"
+
+            echo "Etag 状态已更新，将随本次运行合并提交"
+
           fi
 
       - name: Compare with published releases
@@ -199,6 +204,20 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Restore CDN etag state
+        shell: bash
+        env:
+          ETAG_STATE: ${{ needs.precheck.outputs.etag_state }}
+        run: |
+          if [ -z "${ETAG_STATE}" ]; then
+            echo "ETag 未变化，无需恢复"
+            exit 0
+          fi
+
+          mkdir -p state
+          printf '%s\n' "${ETAG_STATE}" > state/cdn-etag.json
+          echo "已恢复 state/cdn-etag.json"
 
       - name: Environment Diagnostics
         shell: bash
@@ -1225,46 +1244,61 @@ jobs:
 
           done
 
-          if [ "$PUBLISHED" = 1 ]; then
+          echo
+          echo "=================================================="
+          echo " Commit changes"
+          echo "=================================================="
 
-            echo
-            echo "=================================================="
-            echo " Updating README"
-            echo "=================================================="
+          cd ..
 
-            cd ..
+          git config \
+            user.name \
+            "github-actions[bot]"
 
-            git config \
-              user.name \
-              "github-actions[bot]"
+          git config \
+            user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
 
-            git config \
-              user.email \
-              "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md
 
-            git add README.md
+          if [ -f state/cdn-etag.json ]; then
 
-            if git diff --cached --quiet; then
+            git add -- state/cdn-etag.json
 
-              echo "README 内容无变化，跳过提交"
+          fi
 
-            else
+          if git diff --cached --quiet; then
 
-              git commit \
-                -m "docs: 更新最新 APK 分析 — ${DATE}"
-
-              git pull --rebase origin main
-
-              git push origin HEAD
-
-              echo "README 已更新并推送"
-
-            fi
+            echo "本次运行无变更，跳过提交"
 
           else
 
-            echo
-            echo "无新版本，README 不变更"
+            # 每次运行只产生一个提交；有 README 变更时用 docs，否则用 chore
+            STAGED="$(git diff --cached --name-only)"
+
+            case "${STAGED}" in
+
+              *README.md*)
+
+                MSG="docs: update APK analysis"
+
+                ;;
+
+              *)
+
+                MSG="chore: update CDN etag"
+
+                ;;
+
+            esac
+
+            git commit -m "${MSG}"
+
+            git pull --rebase origin main
+
+            git push origin HEAD
+
+            echo "已提交：${MSG}"
 
           fi
 
