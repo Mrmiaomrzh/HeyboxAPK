@@ -32,7 +32,7 @@ The following report is maintained by the workflow. App names and permission ide
 <!-- HEYBOX-ANALYSIS:START -->
 ## Release - 小黑盒 1.3.404 (1159)
 
-**File**: `Release-1.3.404(1159)-20261128.apk`
+**File**: `Release-1.3.404-1159-20261208.apk`
 
 | Field | Value |
 | --- | --- |
@@ -46,7 +46,7 @@ The following report is maintained by the workflow. App names and permission ide
 | Size | 146MB（152456972 bytes） |
 | SHA-256 | `cb4d48ecffb411526861619e5cd900bcb7e3176e1e376a5b2471d54ad895c999` |
 | Source | https://dl.max-c.com/app/heybox/heybox-release.apk |
-| Collected (China Standard Time) | 2026-11-28 13:17 |
+| Collected (China Standard Time) | 2026-12-08 18:58 |
 
 <details><summary>Permissions (55 items)</summary>
 
@@ -108,23 +108,23 @@ The following report is maintained by the workflow. App names and permission ide
 
 </details>
 
-## Beta - 小黑盒 1.3.404 (1159)
+## Beta - 小黑盒 1.3.405 (1162)
 
-**File**: `Beta-1.3.404(1159)-20261128.apk`
+**File**: `Beta-1.3.405-1162-20261208.apk`
 
 | Field | Value |
 | --- | --- |
 | App | 小黑盒 |
 | Package | `com.max.xiaoheihe` |
-| Version | 1.3.404 |
-| Version code | 1159 |
+| Version | 1.3.405 |
+| Version code | 1162 |
 | Minimum SDK | API 23（Android 6.0 (Marshmallow)） |
 | Target SDK | API 34（Android 14） |
 | ABIs | arm64-v8a |
-| Size | 145MB（151705336 bytes） |
-| SHA-256 | `d3ab1432db1fa206089c47177d564f24ff896cd47f57b5414243636545a48593` |
+| Size | 146MB（152504795 bytes） |
+| SHA-256 | `bff03c16b34fb80a35c9566d7ecdea3b9e1ad2502e99d7098ebefbf163224a57` |
 | Source | https://dl.max-c.com/app/heybox/heybox-beta.apk |
-| Collected (China Standard Time) | 2026-11-28 13:17 |
+| Collected (China Standard Time) | 2026-12-08 18:58 |
 
 <details><summary>Permissions (55 items)</summary>
 
