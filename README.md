@@ -46,7 +46,7 @@ The following report is maintained by the workflow. App names and permission ide
 | Size | 155MB（162463723 bytes） |
 | SHA-256 | `80108b8c889b92d22dd6ac859ed148dae63c5d62ef0de416c512d971de15a2d0` |
 | Source | https://dl.max-c.com/app/heybox/heybox-release.apk |
-| Collected (China Standard Time) | 2026-12-22 10:02 |
+| Collected (China Standard Time) | 2026-12-22 12:47 |
 
 <details><summary>Permissions (55 items)</summary>
 
@@ -121,10 +121,10 @@ The following report is maintained by the workflow. App names and permission ide
 | Minimum SDK | API 23（Android 6.0 (Marshmallow)） |
 | Target SDK | API 34（Android 14） |
 | ABIs | arm64-v8a |
-| Size | 155MB（161694756 bytes） |
-| SHA-256 | `0b60c3f395402eb8fabef0f7c23976e8b2aa3a8ee4f519475336e1a0faf68d8a` |
+| Size | 155MB（161694735 bytes） |
+| SHA-256 | `464641e985e6599565a9550733cd96ff0e589a27c0d8948b03294e7c2b79ce7e` |
 | Source | https://dl.max-c.com/app/heybox/heybox-beta.apk |
-| Collected (China Standard Time) | 2026-12-22 10:03 |
+| Collected (China Standard Time) | 2026-12-22 12:47 |
 
 <details><summary>Permissions (55 items)</summary>
 
