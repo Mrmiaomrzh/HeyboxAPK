@@ -32,7 +32,7 @@ The following report is maintained by the workflow. App names and permission ide
 <!-- HEYBOX-ANALYSIS:START -->
 ## Release - 小黑盒 1.3.408 (1168)
 
-**File**: `Release-1.3.408-1168-20261223.apk`
+**File**: `Release-1.3.408-1168-20261224.apk`
 
 | Field | Value |
 | --- | --- |
@@ -44,9 +44,9 @@ The following report is maintained by the workflow. App names and permission ide
 | Target SDK | API 34（Android 14） |
 | ABIs | arm64-v8a |
 | Size | 155MB（162467876 bytes） |
-| SHA-256 | `8e69ab5d709ce1b72bd5ce1ecf2f7b0b81fbe506fe33832720ee9e1b3f84a68e` |
+| SHA-256 | `8b423866c4feee3e42eec224b4599d941e745b3410b47e7f09ad8e52b63b30cb` |
 | Source | https://dl.max-c.com/app/heybox/heybox-release.apk |
-| Collected (China Standard Time) | 2026-12-23 16:18 |
+| Collected (China Standard Time) | 2026-12-24 14:52 |
 
 <details><summary>Permissions (55 items)</summary>
 
@@ -110,7 +110,7 @@ The following report is maintained by the workflow. App names and permission ide
 
 ## Beta - 小黑盒 1.3.408 (1168)
 
-**File**: `Beta-1.3.408-1168-20261223.apk`
+**File**: `Beta-1.3.408-1168-20261224.apk`
 
 | Field | Value |
 | --- | --- |
@@ -124,7 +124,7 @@ The following report is maintained by the workflow. App names and permission ide
 | Size | 155MB（161697476 bytes） |
 | SHA-256 | `08ff0f7ba6bde28c7753ffc33b734e62add7b19d95e427a7e749bb250f2a7844` |
 | Source | https://dl.max-c.com/app/heybox/heybox-beta.apk |
-| Collected (China Standard Time) | 2026-12-23 16:18 |
+| Collected (China Standard Time) | 2026-12-24 14:52 |
 
 <details><summary>Permissions (55 items)</summary>
 
