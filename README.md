@@ -30,23 +30,23 @@ The analysis includes version information, Android SDK requirements, supported A
 The following report is maintained by the workflow. App names and permission identifiers are preserved as reported by the APK.
 
 <!-- HEYBOX-ANALYSIS:START -->
-## Release - 小黑盒 1.3.408 (1168)
+## Release - 小黑盒 1.3.409 (1170)
 
-**File**: `Release-1.3.408-1168-20261229.apk`
+**File**: `Release-1.3.409-1170-20261230.apk`
 
 | Field | Value |
 | --- | --- |
 | App | 小黑盒 |
 | Package | `com.max.xiaoheihe` |
-| Version | 1.3.408 |
-| Version code | 1168 |
+| Version | 1.3.409 |
+| Version code | 1170 |
 | Minimum SDK | API 23（Android 6.0 (Marshmallow)） |
 | Target SDK | API 34（Android 14） |
 | ABIs | arm64-v8a |
-| Size | 155MB（162467876 bytes） |
-| SHA-256 | `8b423866c4feee3e42eec224b4599d941e745b3410b47e7f09ad8e52b63b30cb` |
+| Size | 156MB（162717014 bytes） |
+| SHA-256 | `4a91e79001713afdd9a97c0f1a639dd2137ab99466af710c4cabf2fdf4117221` |
 | Source | https://dl.max-c.com/app/heybox/heybox-release.apk |
-| Collected (China Standard Time) | 2026-12-29 12:07 |
+| Collected (China Standard Time) | 2026-12-30 23:43 |
 
 <details><summary>Permissions (55 items)</summary>
 
@@ -110,7 +110,7 @@ The following report is maintained by the workflow. App names and permission ide
 
 ## Beta - 小黑盒 1.3.409 (1170)
 
-**File**: `Beta-1.3.409-1170-20261229.apk`
+**File**: `Beta-1.3.409-1170-20261230.apk`
 
 | Field | Value |
 | --- | --- |
@@ -124,7 +124,7 @@ The following report is maintained by the workflow. App names and permission ide
 | Size | 155MB（161987850 bytes） |
 | SHA-256 | `91595d82b708d65c5d17ffd8dbc10ed9a7f2a6f7dfbb678a941e91c5f46e80bc` |
 | Source | https://dl.max-c.com/app/heybox/heybox-beta.apk |
-| Collected (China Standard Time) | 2026-12-29 12:07 |
+| Collected (China Standard Time) | 2026-12-30 23:43 |
 
 <details><summary>Permissions (55 items)</summary>
 
